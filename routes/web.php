@@ -8,9 +8,10 @@ use App\Http\Controllers\PelanggaranController;
 use App\Http\Controllers\PelanggarController;
 use App\Http\Controllers\DetailPelanggaranController;
 
-Route::get('/', function () {
-    return view('/auth/login');
+Route::get('/', function (){
+    return view('welcome');
 });
+
 
 Route::middleware('guest')->group(function () {
     Route::get('/register', [LoginRegisterController::class, 'register'])->name('register');
