@@ -4,9 +4,9 @@
 <h1>Register</h1>
 <a href="{{ route('login') }}">Login</a>
 <br><br>
-<form action="{{ route('store') }}" method="post">
+<form method="POST" action="{{ route('register.store') }}">
+    @csrf
 
-    @csrf 
     <label>Nama Lengkap</label><br>
     <input type="text" id="name" name="name" value="{{ old('name') }}"><br>
    

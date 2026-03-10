@@ -1,101 +1,118 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('layouts.admin')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Admin</title>
-</head>
+@section('content')
 
-<body>
-    <a class="nav-link" href="{{ route('siswa.index') }}">Data Siswa</a>
-    <a class="nav-link" href="{{ route('akun.index') }}">Data Akun</a>
-    <a class="nav-link" href="{{ route('pelanggaran.index') }}">Data Pelanggaran</a>
-    <a class="nav-link" href="{{ route('pelanggar.index') }}">Data Pelanggar</a>
-    <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();">Logout</a>
-    <form id="logout-form" action="{{ route('logout') }}" method="post">
-        @csrf
-    </form>
-    <h1>Dashboard Admin</h1>
-    @if ($message = Session::get('success'))
-    <p>{{ $message }}</p>
-    @else
-    <p>You are logged in!</p>
-    @endif
+<h4 class="mb-4">Dashboard</h4>
 
+<div class="row g-4 mb-5">
 
-    <h3>Jumlah siswa {{ $jmlSiswas }}</h3>
-    <h3>Jumlah pelanggar {{ $jmlPelanggars }}</h3>
-    <br><br><br>
+    <!-- Card Jumlah Siswa -->
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h3 class="fw-bold">{{ $jmlSiswas }}</h3>
+                <p class="text-muted mb-0">Jumlah Siswa</p>
+            </div>
+        </div>
+    </div>
 
-    <h1>Top 10 siswa dengan poin pelanggaran tertinggi</h1><br>
-    <table class="tabel">
-        <tr>
-            <th>Foto</th>
-            <th>Nis</th>
-            <th>Nama</th>
-            <th>Kelas</th>
-            <th>No Hp</th>
-            <th>Poin</th>
-            <th>Status</th>
-            <th>Aksi</th>
-        </tr>
-        @forelse ($pelanggars as $pelanggar)
-        <tr>
-            <td>
-                <img src="{{ asset('storage/siswas/'.$pelanggar->image) }}" width="120px" hight="120px" alt="" srcset="">
-            </td>
-            <td>{{ $pelanggar->nis }}</td>
-             <td>{{ $pelanggar->name }}</td>
-            <td>{{ $pelanggar->tingkatan }} {{ $pelanggar->jurusan }} {{ $pelanggar->kelas }}</td>
-            <td>{{ $pelanggar->hp }}</td>
-            <td>{{ $pelanggar->poin_pelanggar }}</td>
-            <td>
-                <a href="{{ route('pelanggar.show', $pelanggar->id) }}" class="btn btn-sm btn-dark">Data Pelanggaran</a>
-            </td>
-        </tr>
-        @empty
-        <tr>
-            <td>
-                <p>data tidak ditemukan</p>
-            </td>
-            <td>
-                <a href="{{ route('pelanggar.index') }}">kembali</a>
-            </td>
-        </tr>
-        @endforelse
+    <!-- Card Jumlah Pelanggar -->
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-body text-center">
+                <h3 class="fw-bold">{{ $jmlPelanggars }}</h3>
+                <p class="text-muted mb-0">Jumlah Pelanggaran</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{{-- ================= TABEL TOP SISWA ================= --}}
+<h5 class="mb-3">Top 10 Siswa Dengan Poin Tertinggi</h5>
+
+<div class="table-responsive mb-5">
+    <table class="table table-bordered table-hover bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>Foto</th>
+                <th>NIS</th>
+                <th>Nama</th>
+                <th>Kelas</th>
+                <th>No HP</th>
+                <th>Poin</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($pelanggars as $pelanggar)
+            <tr>
+                <td>
+                    <img src="{{ asset('storage/siswas/'.$pelanggar->image) }}"
+                         width="60"
+                         class="rounded">
+                </td>
+                <td>{{ $pelanggar->nis }}</td>
+                <td>{{ $pelanggar->name }}</td>
+                <td>{{ $pelanggar->tingkatan }} {{ $pelanggar->jurusan }} {{ $pelanggar->kelas }}</td>
+                <td>{{ $pelanggar->hp }}</td>
+                <td>
+                    <span class="badge bg-danger">
+                        {{ $pelanggar->poin_pelanggar }}
+                    </span>
+                </td>
+                <td>
+                    <a href="{{ route('pelanggar.show', $pelanggar->id) }}"
+                       class="btn btn-sm btn-dark">
+                       Detail
+                    </a>
+                </td>
+            </tr>
+            @empty
+            <tr>
+                <td colspan="7" class="text-center text-muted">
+                    Data tidak ditemukan
+                </td>
+            </tr>
+            @endforelse
+        </tbody>
     </table>
+</div>
 
-    <br><br><br>
+{{-- ================= TABEL PELANGGARAN TERBANYAK ================= --}}
+<h5 class="mb-3">Top 10 Pelanggaran Yang Sering Dilakukan</h5>
 
-    <h1>Top 10 Pelanggaran yang sering dilakukan</h1><br>
-    <table class="tabel">
-        <tr>
-            <th>Nama Pelanggaran</th>
-            <th>Konsekuensi</th>
-            <th>Poin</th>
-            <th>Total Pelanggaran</th>
-        </tr>
-        @forelse ($hitung as $hit)
-        <tr>
-            <td>{{ $hit->jenis }}</td>
-            <td>{{ $hit->konsekuensi }}</td>
-            <td>{{ $hit->poin }}</td>
-            <td>{{ $hit->totals }}</td>
-        </tr>
-        @empty
-        <tr>
-            <td>
-                <p>data tidak ditemukan</p>
-            </td>
-        </tr>
-        @endforelse
+<div class="table-responsive">
+    <table class="table table-bordered table-hover bg-white">
+        <thead class="table-light">
+            <tr>
+                <th>Nama Pelanggaran</th>
+                <th>Konsekuensi</th>
+                <th>Poin</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($hitung as $hit)
+            <tr>
+                <td>{{ $hit->jenis }}</td>
+                <td>{{ $hit->konsekuensi }}</td>
+                <td>{{ $hit->poin }}</td>
+                <td>
+                    <span class="badge bg-primary">
+                        {{ $hit->totals }}
+                    </span>
+                </td>
+            </tr>
+            @empty
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    Data tidak ditemukan
+                </td>
+            </tr>
+            @endforelse
+        </tbody>
     </table>
+</div>
 
-</body>
-
-<footer>
-
-</footer>
-
-</html>
+@endsection

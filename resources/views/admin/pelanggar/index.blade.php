@@ -9,7 +9,7 @@
 
 <body>
     <h1>Data Pelanggar</h1>
-    <a href="{{ route('admin/dashboard') }}">Menu Utama</a><br>
+    <a href="{{ route('admin.dashboard') }}">Menu Utama</a><br>
     <a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElemenById('logout-form').submit();">Logout</a>
     <br><br>
     <form id="logout-form" action="{{ route('logout') }}" method="POST">

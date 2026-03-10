@@ -17,7 +17,6 @@
             <a href="/admin/siswa" class="btn btn-light btn-sm">Data Siswa</a>
             <a href="/admin/akun" class="btn btn-light btn-sm">Data Akun</a>
             <a href="/admin/pelanggaran" class="btn btn-light btn-sm">Data Pelanggaran</a>
-            <a href="/admin/pelanggar" class="btn btn-light btn-sm">Data Pelanggar</a>
 
             <form action="/logout" method="POST" class="d-inline">
                 @csrf
